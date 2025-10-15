@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Malak Mohamed Khater — Data Scientist | Portfolio</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+         :root {
+            --bg: #06070a;
+            --panel: #0f1316;
+            --muted: #9aa2a8;
+            --accent: #4fd1c5;
+            /* teal-ish for data vibe */
+            --text: #e6eef3;
+            --glass: rgba(255, 255, 255, 0.03);
+            --card-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+        }
+        
+        html,
+        body {
+            height: 100%;
+            background: radial-gradient(1200px 400px at 10% 10%, rgba(79, 209, 197, 0.05), transparent), linear-gradient(180deg, var(--bg) 0%, #040405 100%);
+            color: var(--text);
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            scroll-behavior: smooth;
+        }
+        /* NAV */
+        
+        .navbar {
+            backdrop-filter: blur(6px);
+            background: rgba(7, 9, 11, 0.6);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            padding: .7rem 1rem;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.4px;
+        }
+        
+        .nav-link {
+            color: var(--muted) !important;
+            transition: color .15s;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text) !important;
+        }
+        /* HERO */
+        
+        .hero {
+            min-height: 62vh;
+            display: flex;
+            align-items: center;
+            padding-top: 3.5rem;
+        }
+        
+        .hero .title {
+            font-size: clamp(1.6rem, 3.8vw, 2.6rem);
+            font-weight: 800;
+            color: var(--text);
+        }
+        
+        .hero .subtitle {
+            color: var(--muted);
+            margin-top: .5rem;
+            font-size: 1rem;
+        }
+        
+        .badge-accent {
+            background: linear-gradient(90deg, rgba(79, 209, 197, 0.12), rgba(255, 255, 255, 0.02));
+            color: var(--accent);
+            border: 1px solid rgba(79, 209, 197, 0.12);
+            padding: .35rem .6rem;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+        /* card */
+        
+        .section-card {
+            background: var(--card-grad);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 1.6rem;
+            border-radius: 12px;
+        }
+        /* skills */
+        
+        .skill {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            text-align: left;
+        }
+        
+        .skill .label {
+            color: var(--muted);
+            font-size: .9rem;
+        }
+        
+        .skill .value {
+            font-weight: 700;
+            font-size: .98rem;
+            color: var(--text);
+        }
+        /* projects */
+        
+        .portfolio-item {
+            border-radius: 10px;
+            overflow: hidden;
+            background: #070809;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            position: relative;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .project-meta {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            z-index: 3;
+            background: rgba(7, 9, 11, 0.6);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: .86rem;
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        /* experience */
+        
+        .timeline-item {
+            padding: .8rem 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.03);
+        }
+        
+        .role {
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        .org {
+            color: var(--muted);
+            font-size: .95rem;
+        }
+        /* footer */
+        
+        footer {
+            color: var(--muted);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            margin-top: 2rem;
+        }
+        /* small */
+        
+        .muted {
+            color: var(--muted);
+        }
+        
+        .accent {
+            color: var(--accent);
+        }
+        
+        @media (max-width:768px) {
+            .hero {
+                padding-top: 4.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-white" href="#">Malak Khater</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+        <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+      </button>
+
+            <div class="collapse navbar-collapse" id="navCollapse">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="animate__animated animate__fadeInLeft">
+                        <div class="badge-accent mb-3">Data Science • Analytics • Python</div>
+                        <h1 class="title">Malak Mohamed Khater</h1>
+                        <p class="subtitle">Recent <strong>Statistics & Data Science</strong> graduate (GPA 3.81) — aspiring Data Scientist / Data Analyst with hands-on experience in Python, SQL, Power BI and practical internships at financial institutions.</p>
+
+                        <div class="mt-4 d-flex flex-wrap gap-2">
+                            <a href="#projects" class="btn btn-outline-light me-2">View Projects</a>
+                            <a href="#contact" class="btn" style="background:var(--accent); color:#042022;">Contact Me</a>
+                            </a>
+                        </div>
+
+                        <div class="mt-4 muted" style="font-size:.95rem;">
+                            <i class="fa-solid fa-location-dot me-2"></i> Zagazig, Egypt
+                            <span class="mx-3">•</span>
+                            <i class="fa-solid fa-envelope me-2"></i> <a href="mailto:malak.khater@aiesec.net" style="color:var(--accent); text-decoration:none;">malak.khater@aiesec.net</a>
+                            <span class="mx-3">•</span>
+                            <i class="fa-solid fa-phone me-2"></i> +20 102 991 1066
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div class="section-card animate__animated animate__zoomIn" style="height:320px; display:flex; flex-direction:column; justify-content:center;">
+                        <!-- Data snapshot mockup -->
+                        <div style="display:flex; gap:1rem; align-items:center;">
+                            <div style="flex:1">
+                                <div style="font-size:.85rem; color:var(--muted); margin-bottom:.6rem;">Key Skills Snapshot</div>
+                                <div style="display:flex; gap:.6rem; flex-wrap:wrap;">
+                                    <div class="badge-accent">Python</div>
+                                    <div class="badge-accent">SQL</div>
+                                    <div class="badge-accent">Power BI</div>
+                                    <div class="badge-accent">Machine Learning</div>
+                                </div>
+                                <div style="margin-top:1rem; color:var(--muted); font-size:.95rem;">
+                                    GPA: <strong>3.81</strong><br> Graduating: <strong>2025</strong>
+                                </div>
+                            </div>
+                            <div style="width:110px; text-align:center;">
+                                <svg width="96" height="96" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="pie">
+                  <circle r="16" cx="18" cy="18" fill="#071012"/>
+                  <path d="M18 2
+                           A16 16 0 0 1 30.9 7.4
+                           L18 18 Z" fill="#4fd1c5"/>
+                  <path d="M30.9 7.4 A16 16 0 0 1 18 34
+                           L18 18 Z" fill="#0ea5a1"/>
+                </svg>
+                                <div style="font-size:.78rem; color:var(--muted); margin-top:.5rem;">Data Projects</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+
+            <!-- ABOUT -->
+            <section id="about" class="mb-5">
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="section-card animate__animated animate__fadeInUp">
+                            <h3 class="mb-3">About</h3>
+                            <p style="color:var(--muted); line-height:1.6;">
+                                A recent Business and Data Analytics graduate with a strong foundation in statistical analysis, machine learning, and data visualization, actively seeking a challenging Data Science Internship. Possesses hands-on experience in data analysis using Python,
+                                SQL, Excel, and Power BI, complemented by internships at major financial institutions and a marketing agency. Demonstrates a proven ability to contribute to data-driven decision-making, manage projects, and collaborate
+                                effectively within dynamic team environments. Eager to apply technical skills and a passion for data to solve real-world problems and contribute to impactful data science projects
+                            </p>
+                            <div class="row mt-3">
+                                <div class="col-sm-6">
+                                    <strong>Core Tools</strong>
+                                    <ul class="muted" style="margin-top:.5rem;">
+                                        <li>Python (Pandas, NumPy, scikit-learn, Matplotlib)</li>
+                                        <li>SQL (MySQL / PostgreSQL basics)</li>
+                                        <li>Power BI, Excel (PivotTables, Power Query)</li>
+                                    </ul>
+                                </div>
+                                <div class="col-sm-6">
+                                    <strong>Soft Skills</strong>
+                                    <ul class="muted" style="margin-top:.5rem;">
+                                        <li>Problem-solving & analytical thinking</li>
+                                        <li>Teamwork & leadership (AIESEC, GDG)</li>
+                                        <li>Effective communication & public speaking</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="section-card animate__animated animate__fadeInRight">
+                            <h5 class="mb-3">Quick Facts</h5>
+                            <ul class="list-unstyled muted" style="line-height:1.8;">
+                                <li><strong>Degree:</strong> B.Com — Statistics & Data Science</li>
+                                <li><strong>University:</strong> Zagazig University</li>
+                                <li><strong>Expected Grad:</strong> 2025</li>
+                                <li><strong>GPA:</strong> 3.81</li>
+                                <li><strong>Languages:</strong> Arabic (Native), English (Professional), French (Beginner)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SKILLS -->
+            <section id="skills" class="mb-5">
+                <h3 class="mb-4">Technical Skills</h3>
+                <div class="row g-3">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill">
+                            <div class="label">Programming</div>
+                            <div class="value">Python (Pandas, NumPy, scikit-learn)</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill">
+                            <div class="label">Databases</div>
+                            <div class="value">SQL (MySQL / PostgreSQL - basic)</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill">
+                            <div class="label">Visualization</div>
+                            <div class="value">Power BI • Matplotlib • Seaborn • Excel</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill">
+                            <div class="label">Machine Learning</div>
+                            <div class="value">Regression, Classification, Clustering</div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- PROJECTS -->
+            <section id="projects" class="mb-5">
+                <h3 class="mb-4">Selected Projects</h3>
+                <p class="muted">Snapshots of academic and practical projects. Replace placeholders with real project pages or images when available.</p>
+
+                <div class="row g-3">
+                    <div class="col-sm-6 col-md-4 col-lg-3">
+                        <div class="portfolio-item section-card" data-bs-toggle="modal" data-bs-target="#projectModal" data-title="Customer Segmentation — K-Means" data-desc="Used transaction data to create customer segments. Tools: Python, scikit-learn, Matplotlib." data-src="">
+                            <div style="text-align:center; padding:1rem;">
+                                <i class="fa-solid fa-layer-group fa-2x accent"></i>
+                                <div style="margin-top:.6rem; font-weight:700;">Customer Segmentation</div>
+                                <div class="muted" style="font-size:.88rem; margin-top:.4rem;">K-Means clustering, feature engineering</div>
+                            </div>
+                            <div class="project-meta">Python • scikit-learn</div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-4 col-lg-3">
+                        <div class="portfolio-item section-card" data-bs-toggle="modal" data-bs-target="#projectModal" data-title="Predictive Model — Academic" data-desc="Built a regression/classification model and evaluated results. Tools: Python, scikit-learn." data-src="">
+                            <div style="text-align:center; padding:1rem;">
+                                <i class="fa-solid fa-chart-line fa-2x accent"></i>
+                                <div style="margin-top:.6rem; font-weight:700;">Predictive Modeling</div>
+                                <div class="muted" style="font-size:.88rem; margin-top:.4rem;">Modeling & evaluation</div>
+                            </div>
+                            <div class="project-meta">ML • scikit-learn</div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-4 col-lg-3">
+                        <div class="portfolio-item section-card" data-bs-toggle="modal" data-bs-target="#projectModal" data-title="Dashboard — Power BI" data-desc="Designed interactive dashboards to communicate KPIs and insights." data-src="">
+                            <div style="text-align:center; padding:1rem;">
+                                <i class="fa-solid fa-table-cells fa-2x accent"></i>
+                                <div style="margin-top:.6rem; font-weight:700;">Power BI Dashboard</div>
+                                <div class="muted" style="font-size:.88rem; margin-top:.4rem;">KPIs & visualization</div>
+                            </div>
+                            <div class="project-meta">Power BI • Excel</div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-4 col-lg-3">
+                        <div class="portfolio-item section-card" data-bs-toggle="modal" data-bs-target="#projectModal" data-title="Exploratory Analysis — Python" data-desc="Performed EDA, feature engineering, visualizations for business insights." data-src="">
+                            <div style="text-align:center; padding:1rem;">
+                                <i class="fa-solid fa-magnifying-glass-chart fa-2x accent"></i>
+                                <div style="margin-top:.6rem; font-weight:700;">Exploratory Data Analysis</div>
+                                <div class="muted" style="font-size:.88rem; margin-top:.4rem;">EDA & storytelling</div>
+                            </div>
+                            <div class="project-meta">Pandas • Seaborn</div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- EXPERIENCE -->
+            <section id="experience" class="mb-5">
+                <h3 class="mb-4">Experience & Activities</h3>
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="section-card">
+                            <div class="timeline-item">
+                                <div class="role">Data Science Member — Google Developer Group (GDG), Zagazig University</div>
+                                <div class="org">August 2024 – August 2025</div>
+                                <div class="muted" style="margin-top:.4rem;">Participated in workshops, collaborated on a predictive modeling project using Python and Pandas, and contributed to knowledge-sharing sessions.</div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="role">Team Leader — AIESEC in Egypt</div>
+                                <div class="org">Feb 2024 – Jul 2024 (Member since Jul 2023)</div>
+                                <div class="muted" style="margin-top:.4rem;">Led a team for Global Volunteer program, coordinated operations and communication, developed leadership skills.</div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="role">Multimedia Head — ZigZag Club, Zagazig University</div>
+                                <div class="org">Aug 2024 – Present</div>
+                                <div class="muted" style="margin-top:.4rem;">Created visual content for events and campaigns, developed club’s creative identity to increase engagement.</div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="role">Intern — Agricultural Bank of Egypt</div>
+                                <div class="org">Jul 2023 – Aug 2023</div>
+                                <div class="muted" style="margin-top:.4rem;">Assisted in customer service and learned about agricultural loan systems and banking operations.</div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="role">Intern — Commercial International Bank (CIB)</div>
+                                <div class="org">Aug 2022 – Sep 2022</div>
+                                <div class="muted" style="margin-top:.4rem;">Gained experience in retail banking, customer relations, and account management.</div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="role">Marketing Intern — Freedom Marketing Agency</div>
+                                <div class="org">Jun 2022 – Jul 2022</div>
+                                <div class="muted" style="margin-top:.4rem;">Contributed to social media campaigns, market research, and content creation.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="section-card">
+                            <h6>Education</h6>
+                            <div style="margin-top:.6rem;">
+                                <strong>Bachelor of Commerce — Statistics & Data Science</strong><br> Zagazig University • Expected 2025<br>
+                                <span class="muted">Relevant coursework: Machine Learning, Statistical Modeling, Data Visualization, Database Management, Advanced Excel</span>
+                            </div>
+
+                            <hr style="border-color: rgba(255,255,255,0.03);">
+
+                            <h6>Certifications</h6>
+                            <ul class="muted" style="margin-top:.6rem; line-height:1.6;">
+                                <li>DataCamp: Introduction to Python, Python for Data Science, SQL Fundamentals</li>
+                                <li>DataCamp: Object-Oriented Programming in Python</li>
+                                <li>Amcham: Fintech Program & HR Program Certificates</li>
+                                <li>Agricultural Bank of Egypt: Internship Completion</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT -->
+            <section id="contact" class="mb-5">
+                <h3 class="mb-4">Contact</h3>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="section-card">
+                            <h5>Get in touch</h5>
+                            <p class="muted">Open to Data Science internships, collaborative projects, and data-focused roles. I respond to inquiries about projects, internships, and collaborations.</p>
+
+                            <div style="margin-top:1rem;">
+                                <p style="margin-bottom:.3rem;"><strong>Email:</strong> <a href="mailto:malak.khater@aiesec.net" style="color:var(--accent)">malak.khater@aiesec.net</a></p>
+                                <p style="margin-bottom:.3rem;"><strong>Phone:</strong> <span class="muted">+201029911066</span></p>
+                                <p style="margin-bottom:.3rem;"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/malak-khater/" target="_blank" style="color:var(--accent)">Malak Khater</a></p>
+                            </div>
+
+                            <div class="mt-3 social-icons">
+                                <a href="mailto:malak.khater@aiesec.net" title="Email" class="btn btn-sm" style="background:rgba(255,255,255,0.02); color:var(--text); border:1px solid rgba(255,255,255,0.02);"><i class="fa-solid fa-envelope me-1"></i> Email</a>
+                                <a href="https://www.linkedin.com/in/malak-khater/" target="_blank" title="LinkedIn" class="btn btn-sm" style="margin-left:.5rem; background:rgba(255,255,255,0.02); color:var(--text); border:1px solid rgba(255,255,255,0.02);"><i class="fa-brands fa-linkedin-in me-1"></i> LinkedIn</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="section-card">
+                            <h5>Quick message</h5>
+                            <!-- Dummy form; replace with backend endpoint -->
+                            <form onsubmit="alert('This demo form does not send — connect a backend or service.'); return false;">
+                                <div class="mb-3">
+                                    <label class="form-label">Your name</label>
+                                    <input class="form-control bg-transparent text-white" placeholder="e.g. Jane Doe" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control bg-transparent text-white" placeholder="you@example.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Message</label>
+                                    <textarea class="form-control bg-transparent text-white" rows="4" placeholder="Hi Malak..."></textarea>
+                                </div>
+                                <button class="btn" style="background:var(--accent); color:#042022;">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <div class="container">
+                    <small>© <strong>Malak Mohamed Khater</strong> — Statistics & Data Science · All rights reserved.</small>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- PROJECT MODAL (Lightbox) -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body p-0">
+                    <div class="position-relative section-card">
+                        <button type="button" class="btn-close btn-close-white position-absolute end-0 me-2 mt-2" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                        <div id="modalBodyContent" style="padding:1.2rem;">
+                            <h5 id="modalTitle">Project Title</h5>
+                            <p id="modalDesc" class="muted">Project description goes here. Add details about dataset, approach, tools, and outcomes (metrics, visualizations).</p>
+
+                            <hr style="border-color: rgba(255,255,255,0.03);">
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <strong>Tools</strong>
+                                    <div class="muted" id="modalTools" style="margin-top:.4rem;">Python, scikit-learn, Pandas</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Outcome</strong>
+                                    <div class="muted" id="modalOutcome" style="margin-top:.4rem;">E.g., model accuracy, segments discovered, dashboard deployed</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Smooth active nav on scroll
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href')));
+
+        window.addEventListener('scroll', () => {
+            const fromTop = window.scrollY + 120;
+            sections.forEach((sec, i) => {
+                if (!sec) return;
+                if (sec.offsetTop <= fromTop && sec.offsetTop + sec.offsetHeight > fromTop) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    navLinks[i].classList.add('active');
+                }
+            });
+        });
+
+        // project modal population
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const title = item.getAttribute('data-title') || item.querySelector('.project-meta') ? .innerText || 'Project';
+                const desc = item.getAttribute('data-desc') || '';
+                const tools = item.getAttribute('data-tools') || item.getAttribute('data-meta') || '';
+                const outcome = item.getAttribute('data-outcome') || '';
+
+                document.getElementById('modalTitle').textContent = title;
+                document.getElementById('modalDesc').textContent = desc || 'No description provided. Update this with dataset, approach, and results.';
+                document.getElementById('modalTools').textContent = tools || 'Python, Pandas, scikit-learn';
+                document.getElementById('modalOutcome').textContent = outcome || 'Key findings or metrics here.';
+            });
+        });
+
+        // small keyboard support: close modal with Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modalEl = document.querySelector('#projectModal');
+                const modalInstance = bootstrap.Modal.getInstance(modalEl);
+                if (modalInstance) modalInstance.hide();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
